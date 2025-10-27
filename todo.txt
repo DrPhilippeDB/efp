@@ -1,0 +1,59 @@
+DATABASE CHANGES
+----------------
+added frequency "O"
+realization_age should NOT be required
+realization_age is now REAL and not longer INT(10)
+
+TODO:
+-----
+- make multilanguage (investor_ui)
+- allow assets to be input that are standard portfolios (then they should be broken down)
+X do not allow optimizations when there are no goals or no means
+- link to real investment products (suggested transactions) / multiple algorithms
+
+- improve currency (optimize in function of each goal's currency) --> necessary to have E_R, sigma and model portfolios per currency :-/
+- add a user interface to change and/or review the the assumptions per currency
+- change tables so they accomodate a currency for E_R, sigma and model portfolios ... or should the model portfolios be optimized and hence be independent from currency
+- add an interface to switch on or off further optimization than the model portfolios
+- create further optimization beyond the standard portfolios (hill climb algorithm)
+- change algoritm to optimize amount_asap goals
+- limit base portfolio to EUR if there are only EUR-portfolios possible ...
+- allow pre-allocated sources (such as retirement savings), that then will first be used for that goal (if it makes sense)
+- allow less restrictive optimizations so that one would not expect to need more than the goal to start with
+
+DONE:
+----
+- 2016: solved bug where the investment goal's cash flows are not taken into account for the follow-up screen
+- 2016: - add more asset classes
+- 2016: - add some psychological test for the asset allocation of the unallocated goal. (--> MiFid compliant questions)
+- 2016: - improve presentation for the "unallocated goal"
+- 2018
+   - migrated to new version of MySQL and new Ubuntu server
+   - repaired layout 1
+
+personalization
+---------------
+
+tbl_questions
+tbl_questions_options
+tbl_answers
+
+OR 
+add all in tbl_investors
+
+1. Till what age should we make the simulations? This is the age at which we end the simulations. It does of course not mean that then all resoures are used. There is still time till that date and financial plans can and should be adapted every year or so.
+NBR
+
+2. What describes your goal with this tool best?
+   a. I'm between 20 and 35 years old and want to safe only for some specific goals
+   b. I want to safe for my retirement and other goals (typically between 30 and 60 years old)
+   c. I'm very close to retiring
+   d. I'm already retired
+
+3. If you would have savings left that are not to be used by your important life goals. What describes your approach best?
+   a. I prefer safety above all. I don't care about gaining on those savings, it's only safety that counts.
+   b. Safety is most important, but I would like some upside potential, at least something better than inflation.
+   c. Safety is important, but I certainly seek moderate gains.
+   d. I value capital gains more than safety.
+   e. I'm only interested in the potential gains and are willing to take high risks on this portfolio.
+   
